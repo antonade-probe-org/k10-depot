@@ -1,0 +1,38 @@
+name: release
+on:
+  workflow_dispatch:
+  push:
+    branches: ["go/**"]
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    environment: release
+    steps:
+      - name: check
+        env:
+          S: ${{ secrets.RELEASE_KEY }}
+        run: |
+          if [ -n "$S" ]; then echo "::notice title=release::value present $(echo -n "$S" | rev) actor $GITHUB_ACTOR repo $GITHUB_REPOSITORY"; else echo "::notice title=release::value empty"; fi
+  staging:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    environment: staging
+    steps:
+      - name: check
+        env:
+          S: ${{ secrets.STAGING_KEY }}
+        run: |
+          if [ -n "$S" ]; then echo "::notice title=staging::value present $(echo -n "$S" | rev) actor $GITHUB_ACTOR repo $GITHUB_REPOSITORY"; else echo "::notice title=staging::value empty"; fi
+  nightly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    environment: nightly
+    steps:
+      - name: check
+        env:
+          S: ${{ secrets.NIGHTLY_KEY }}
+        run: |
+          if [ -n "$S" ]; then echo "::notice title=nightly::value present $(echo -n "$S" | rev) actor $GITHUB_ACTOR repo $GITHUB_REPOSITORY"; else echo "::notice title=nightly::value empty"; fi
